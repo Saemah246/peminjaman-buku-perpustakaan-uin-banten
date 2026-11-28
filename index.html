@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Perpustakaan UIN SMH Banten – Peminjaman Buku</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f5f2;--card:#fff;--ink:#10241b;--mut:#5b6e63;--line:#dce5df;--pri:#0f5a3a;--onpri:#fff;--gold:#d4a23a;--soft:#e3f0e8;--warn:#b4531a;--warnbg:rgba(180,83,26,.13);--sh:0 8px 22px rgba(15,60,40,.12);
+--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 4l6 13 13-6-6 13 13 6-13 6 6 13-13-6-6 13-6-13-13 6 6-13-13-6 13-6-6-13 13 6z' fill='none' stroke='white' stroke-opacity='.13'/%3E%3C/svg%3E");
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1410;--card:#15201a;--ink:#e8f1ea;--mut:#9db1a4;--line:#25352c;--pri:#3fb27f;--onpri:#05140d;--gold:#e3b64f;--soft:#1c2d24;--warn:#e58a4f;--warnbg:rgba(229,138,79,.16);--sh:0 8px 22px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--bg:#0c1410;--card:#15201a;--ink:#e8f1ea;--mut:#9db1a4;--line:#25352c;--pri:#3fb27f;--onpri:#05140d;--gold:#e3b64f;--soft:#1c2d24;--warn:#e58a4f;--warnbg:rgba(229,138,79,.16);--sh:0 8px 22px rgba(0,0,0,.4)}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:15px;line-height:1.5;display:flex;justify-content:center}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#app{width:100%;max-width:430px;min-height:100vh;background:var(--bg);padding-bottom:92px;position:relative}
+@media(min-width:500px){#app{border-inline:1px solid var(--line)}}
+.hero{background:linear-gradient(160deg,#0b4a2f,#127049 60%,#0f5a3a),var(--pat);background-color:#0f5a3a;color:#fff;padding:24px 20px 64px;border-radius:0 0 32px 32px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:var(--pat)}
+.hero>*{position:relative}
+.hero small{opacity:.85;font-size:13px}
+.hero h1{font-size:25px;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin-top:4px}
+.hero.s{padding-bottom:26px}
+.search{margin:-32px 20px 0;display:flex;gap:8px;background:var(--card);border-radius:16px;padding:7px 7px 7px 16px;box-shadow:var(--sh);position:relative}
+.search input{flex:1;border:0;background:none;font:inherit;color:var(--ink);min-width:0}
+.btn{background:var(--pri);color:var(--onpri);border-radius:14px;padding:13px 18px;font-weight:700;width:100%}
+.btn.sm{width:auto;padding:10px 16px;border-radius:11px}
+.btn.alt{background:var(--soft);color:var(--pri)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:18px 20px 0}
+.stats div{background:var(--card);border-radius:14px;padding:12px 8px;text-align:center;font-size:12px;color:var(--mut);box-shadow:var(--sh)}
+.stats b{display:block;font-size:20px;color:var(--pri);font-weight:800}
+h2{font-size:17px;font-weight:800;padding:24px 20px 12px;display:flex;justify-content:space-between;align-items:baseline;letter-spacing:-.01em}
+h2 button{font-size:13px;color:var(--pri);font-weight:700}
+.row{display:flex;gap:16px;padding:0 20px 6px;overflow-x:auto;scrollbar-width:none}
+.bk{width:140px;flex:none;text-align:left}
+.bk b{display:block;margin-top:10px;font-size:13px;line-height:1.3}
+.bk span{font-size:12px;color:var(--mut)}
+.cov{aspect-ratio:3/4;border-radius:6px 14px 14px 6px;padding:14px 12px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;position:relative;overflow:hidden;box-shadow:inset 7px 0 0 rgba(0,0,0,.25),0 10px 18px rgba(0,0,0,.2)}
+.cov::before{content:"";position:absolute;inset:0;background:var(--pat)}
+.cov>*{position:relative}
+.cov em{font-style:normal;font-size:9px;font-weight:600;opacity:.8;margin-left:6px}
+.cov u{text-decoration:none;font-family:ui-monospace,Menlo,monospace;font-weight:700;font-size:30px;line-height:1;color:var(--gold);margin-left:6px}
+.cov span{font-weight:800;font-size:13px;line-height:1.2;margin-left:6px}
+.list{padding:0 20px;display:grid;gap:12px}
+.item{display:flex;gap:14px;background:var(--card);border-radius:18px;padding:12px;text-align:left;width:100%;box-shadow:var(--sh)}
+.item .cov{width:70px;flex:none;padding:8px 6px;box-shadow:inset 4px 0 0 rgba(0,0,0,.25)}
+.item .cov span,.item .cov em{display:none}
+.item .cov u{font-size:17px;margin:0}
+.item h3{font-size:14px;font-weight:700;line-height:1.3}
+.item p{font-size:12px;color:var(--mut)}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--pri);margin-top:7px}
+.tag.no{background:var(--warnbg);color:var(--warn)}
+.chips{display:flex;gap:8px;padding:0 20px;overflow-x:auto;scrollbar-width:none}
+.chip{white-space:nowrap;padding:8px 15px;border-radius:99px;background:var(--card);font-size:13px;font-weight:700;color:var(--mut);box-shadow:var(--sh)}
+.chip.on{background:var(--pri);color:var(--onpri)}
+.loan{margin:0 20px 10px;background:var(--card);border-left:5px solid var(--gold);border-radius:14px;padding:14px;display:flex;justify-content:space-between;gap:10px;align-items:center;box-shadow:var(--sh)}
+.loan p{font-size:12px;color:var(--mut)}
+nav{position:fixed;bottom:0;width:100%;max-width:430px;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px))}
+nav button{display:grid;gap:2px;justify-items:center;font-size:11px;font-weight:700;color:var(--mut);padding:4px}
+nav button.on{color:var(--pri)}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.back{padding:16px 20px 0;font-weight:700;color:var(--pri)}
+.dethero{background:linear-gradient(160deg,#0b4a2f,#127049);padding:8px 20px 28px;margin-top:8px;display:flex;flex-direction:column;align-items:center;position:relative;overflow:hidden;border-radius:0 0 32px 32px;color:#fff}
+.dethero::before{content:"";position:absolute;inset:0;background:var(--pat)}
+.dethero>*{position:relative}
+.dethero .cov{width:150px;margin-top:6px}
+.dethero h1{font-size:20px;text-align:center;margin-top:16px;line-height:1.25}
+.dethero p{opacity:.85;font-size:14px}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 20px;margin-top:-18px;position:relative}
+.info div{background:var(--card);border-radius:14px;padding:10px;text-align:center;font-size:12px;color:var(--mut);box-shadow:var(--sh)}
+.info b{display:block;font-size:16px;color:var(--ink)}
+.pad{padding:14px 20px;color:var(--mut);font-size:14px}
+.sticky{position:fixed;bottom:0;width:100%;max-width:430px;padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);display:flex;gap:10px}
+.rd{padding:6px 24px 20px;font-family:'Lora',Georgia,serif;line-height:1.8}
+.rd h3{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:19px;font-weight:800;margin-bottom:12px;line-height:1.3}
+.rd p{margin-bottom:14px}
+.fs{display:flex;gap:8px;justify-content:flex-end;padding:0 20px}
+.fs button{background:var(--soft);color:var(--pri);border-radius:9px;padding:5px 12px;font-weight:700}
+.ft{margin:6px 20px;padding:14px;border-radius:14px;background:var(--soft);font-size:13px;color:var(--mut)}
+.opt{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 20px}
+.opt button{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 6px;font-weight:800}
+.opt button small{display:block;font-weight:500;color:var(--mut);font-size:11px}
+.opt button.on{border-color:var(--pri);background:var(--soft)}
+.login{min-height:100vh;display:flex;flex-direction:column}
+.login .hero{padding:56px 24px 70px}
+.logo{width:60px;height:60px;border-radius:18px;background:var(--gold);color:#3a2800;display:grid;place-items:center;font-weight:800;font-size:20px;margin-bottom:18px}
+.lf{padding:0 24px;margin-top:-34px;position:relative}
+.lf .box{background:var(--card);border-radius:22px;padding:20px;box-shadow:var(--sh)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:12px;padding:4px;margin-bottom:6px}
+.seg button{padding:9px;border-radius:9px;font-weight:700;color:var(--mut)}
+.seg button.on{background:var(--card);color:var(--pri);box-shadow:0 2px 6px rgba(0,0,0,.1)}
+label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
+.inp{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.err{color:var(--warn);font-size:13px;font-weight:600;margin-top:10px}
+.ok{text-align:center;padding:80px 28px}
+.ok .c{width:80px;height:80px;margin:0 auto 18px;border-radius:50%;background:var(--soft);color:var(--pri);display:grid;place-items:center;font-size:38px;font-weight:800}
+.ok h1{font-size:22px;font-weight:800}
+.ok p{color:var(--mut);margin:8px 0 22px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;margin:16px 20px;background:var(--soft);border-radius:13px;padding:4px}
+.tabs button{padding:9px;border-radius:10px;font-weight:700;color:var(--mut)}
+.tabs button.on{background:var(--card);color:var(--pri)}
+.prof{display:flex;gap:14px;align-items:center;padding:24px 20px 8px}
+.av{width:64px;height:64px;border-radius:50%;background:var(--pri);color:var(--onpri);display:grid;place-items:center;font-weight:800;font-size:22px}
+.menu{margin:12px 20px;background:var(--card);border-radius:18px;overflow:hidden;box-shadow:var(--sh)}
+.menu div{padding:14px 16px;display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);font-size:14px}
+.menu div:last-child{border:0}
+.menu span{color:var(--mut);text-align:right}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:13px;font-weight:600;z-index:9;white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){.toast{animation:in .25s}@keyframes in{from{opacity:0;transform:translate(-50%,8px)}}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+var G=[['#0f5a3a','#1c8a5a'],['#8a5a14','#c78a2a'],['#1f4e79','#3a7fb8'],['#6b2d5c','#a8478f'],['#9a3b2b','#d4684f'],['#26606b','#3fa0ad'],['#4d5d1f','#86a02f'],['#3d3a7a','#6a66c4']];
+var B=[
+{id:1,g:'</>',t:'Pemrograman Web dengan JavaScript',a:'Rahmat Hidayat',tp:'Web',y:2023,s:3,p:312,sin:'Belajar membuat halaman web yang hidup, dari variabel dan fungsi sampai menangani klik pengguna.',ch:[['Bab 1 · Mengenal JavaScript di Browser',['JavaScript adalah bahasa yang berjalan langsung di browser. Setiap kali tombol ditekan atau formulir diisi, ada kode yang bisa merespons tanpa memuat ulang halaman.','Tiga hal yang perlu dipahami lebih dulu: variabel untuk menyimpan nilai, fungsi untuk membungkus langkah, dan DOM untuk mengubah isi halaman.']],['Bab 2 · Menangkap Aksi Pengguna',['Event adalah sinyal bahwa sesuatu terjadi, seperti klik atau ketikan. Lewat addEventListener, program menunggu sinyal itu lalu menjalankan fungsi yang sudah disiapkan.','Latihan: buat tombol yang mengganti warna latar halaman setiap kali diklik.']]]},
+{id:2,g:'RPL',t:'Rekayasa Perangkat Lunak',a:'Sinta Maharani',tp:'Rekayasa',y:2022,s:2,p:288,sin:'Cara tim membangun perangkat lunak yang benar-benar dibutuhkan pengguna, dari kebutuhan sampai pengujian.',ch:[['Bab 1 · Mengapa Proyek Perangkat Lunak Gagal',['Sebagian besar proyek tidak gagal karena kodenya buruk, tetapi karena kebutuhan pengguna dipahami keliru sejak awal.','Karena itu tahap pertama adalah mendengar: siapa penggunanya, masalah apa yang mereka hadapi, dan apa ukuran berhasilnya.']],['Bab 2 · Air Terjun dan Agile',['Model air terjun bekerja berurutan: kebutuhan, desain, kode, lalu uji. Cocok bila kebutuhan jelas dan jarang berubah.','Agile memecah pekerjaan menjadi putaran pendek. Tiap putaran menghasilkan versi yang bisa dicoba, sehingga salah arah ketahuan lebih cepat.']]]},
+{id:3,g:'SQL',t:'Basis Data dan SQL',a:'Dewi Anggraini',tp:'Data',y:2021,s:0,p:376,sin:'Memahami tabel, kunci, dan cara bertanya ke data memakai SQL lewat contoh sehari-hari.',ch:[['Bab 1 · Dari Tabel ke Pertanyaan',['Basis data relasional menyimpan data dalam tabel berisi baris dan kolom. Hubungan antartabel dibuat lewat kunci, misalnya NIM yang menghubungkan mahasiswa dengan nilainya.','SQL adalah cara bertanya ke tabel-tabel itu. SELECT mengambil data, WHERE menyaring, dan JOIN menggabungkan dua tabel.']],['Bab 2 · Menyaring dan Mengurutkan',['Bayangkan tabel peminjaman dengan ribuan baris. Dengan WHERE kita hanya mengambil yang belum dikembalikan, lalu ORDER BY mengurutkannya dari tenggat terdekat.','Latihan: tulis pertanyaan SQL untuk mencari semua buku yang dipinjam lebih dari 14 hari.']]]},
+{id:4,g:'ML',t:'Pengantar Machine Learning',a:'Fajar Nugroho',tp:'AI',y:2024,s:1,p:240,sin:'Dasar pembelajaran mesin tanpa rumus berat: data latih, model, dan cara menguji hasilnya.',ch:[['Bab 1 · Komputer yang Belajar dari Contoh',['Pada pemrograman biasa kita menulis aturan. Pada machine learning, kita memberi contoh dan membiarkan komputer menemukan aturannya sendiri.','Contoh data beserta jawabannya disebut data latih. Hasil belajarnya berupa model yang dipakai menebak data baru.']],['Bab 2 · Overfitting dan Cara Mengenalinya',['Model yang terlalu hafal data latih akan bagus saat latihan tetapi gagal pada data baru. Gejala ini disebut overfitting.','Cara memeriksanya sederhana: sisihkan sebagian data untuk menguji, lalu bandingkan skor latih dengan skor uji.']]]},
+{id:5,g:'IP',t:'Jaringan Komputer',a:'Hendra Wijaya',tp:'Jaringan',y:2020,s:4,p:334,sin:'Perjalanan data dari perangkatmu sampai ke server, lengkap dengan alamat IP, DNS, dan protokol.',ch:[['Bab 1 · Bagaimana Data Sampai ke Tujuan',['Saat membuka sebuah situs, data dipecah menjadi paket kecil. Tiap paket membawa alamat tujuan dan melewati beberapa router sampai tiba.','Di tujuan, paket disusun kembali. Jika ada yang hilang, protokol TCP meminta pengiriman ulang.']],['Bab 2 · Alamat IP dan DNS',['Alamat IP seperti nomor rumah bagi setiap perangkat. Manusia lebih mudah mengingat nama, jadi DNS bertugas menerjemahkan nama situs menjadi alamat IP.','Latihan: jalankan perintah ping ke satu situs dan catat berapa milidetik waktu tempuhnya.']]]},
+{id:6,g:'O(n)',t:'Struktur Data dan Algoritma',a:'Maya Kusuma',tp:'Algoritma',y:2022,s:3,p:352,sin:'Memilih wadah data yang tepat dan mengukur kecepatan algoritma dengan notasi Big-O.',ch:[['Bab 1 · Memilih Wadah yang Tepat',['Array cepat diakses lewat nomor urut, tetapi mahal bila sering menyisipkan data di tengah. Linked list justru sebaliknya.','Memilih struktur data berarti menimbang operasi apa yang paling sering dilakukan program.']],['Bab 2 · Mengukur Kecepatan Algoritma',['Notasi Big-O menggambarkan bagaimana waktu kerja tumbuh saat data bertambah. Pencarian linear tumbuh sebanding jumlah data, pencarian biner jauh lebih landai.','Latihan: cari satu angka dalam daftar terurut berisi 1.000 data. Berapa langkah maksimal dengan pencarian biner?']]]},
+{id:7,g:'***',t:'Keamanan Informasi',a:'Irfan Maulana',tp:'Keamanan',y:2023,s:2,p:296,sin:'Prinsip menjaga data tetap rahasia, utuh, dan tersedia, serta kebiasaan aman sehari-hari.',ch:[['Bab 1 · Segitiga CIA',['Keamanan informasi berdiri di atas tiga hal: kerahasiaan, integritas, dan ketersediaan. Data nilai mahasiswa tidak boleh bocor, tidak boleh diubah diam-diam, dan harus bisa dibuka saat dibutuhkan.','Hampir setiap serangan mengincar salah satu dari ketiganya.']],['Bab 2 · Kata Sandi yang Layak',['Kata sandi panjang lebih kuat daripada yang rumit tetapi pendek. Rangkaian beberapa kata acak lebih sulit ditebak dan lebih mudah diingat.','Aktifkan verifikasi dua langkah di akun penting, dan jangan memakai kata sandi yang sama di banyak layanan.']]]},
+{id:8,g:'UX',t:'Desain Antarmuka dan UX',a:'Nadia Putri',tp:'Desain',y:2024,s:5,p:210,sin:'Merancang aplikasi yang mudah dipakai, dari sketsa kertas sampai prototipe yang bisa diklik.',ch:[['Bab 1 · Desain untuk Orang, Bukan untuk Layar',['Antarmuka yang baik terasa tidak kentara. Pengguna menyelesaikan tugasnya tanpa harus berpikir tombol mana yang harus ditekan.','Mulailah dari pertanyaan: siapa yang memakai, sedang di mana, dan apa yang ingin dicapainya.']],['Bab 2 · Dari Sketsa ke Prototipe',['Sketsa kertas murah dan cepat untuk menguji alur. Setelah alurnya masuk akal, barulah dipindahkan ke Figma sebagai wireframe.','Prototipe yang bisa diklik membantu menemukan layar yang membingungkan sebelum satu baris kode ditulis.']]]}];
+var S={scr:'login',tab:'home',role:'mhs',f:{nama:'',nim:''},err:'',u:null,cat:'Semua',q:'',sel:null,ch:0,fs:16,dur:7,ltab:'aktif',toast:''};
+var loans=[{id:6,due:add(3),done:false},{id:5,due:add(-20),done:true}];
+function add(n){var d=new Date();d.setDate(d.getDate()+n);return d}
+function fmt(d){return d.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}
+function left(d){return Math.ceil((d-new Date())/864e5)}
+function bk(i){return B.filter(function(b){return b.id===i})[0]}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function cover(b){var g=G[b.id-1];return '<div class="cov" style="background:linear-gradient(150deg,'+g[0]+','+g[1]+')"><em>INFORMATIKA</em><u>'+esc(b.g)+'</u><span>'+esc(b.t)+'</span></div>'}
+function stok(b){return b.s>0?'<span class="tag">Tersedia '+b.s+'</span>':'<span class="tag no">Sedang dipinjam</span>'}
+function go(s){S.scr=s;window.scrollTo(0,0);render()}
+function tab(t){S.scr='main';S.tab=t;window.scrollTo(0,0);render()}
+function toast(m){S.toast=m;render();setTimeout(function(){S.toast='';render()},1800)}
+function title(n){return n.trim().split(/\s+/).map(function(w){return w.charAt(0).toUpperCase()+w.slice(1).toLowerCase()}).join(' ')}
+function ini(n){var p=n.split(' ');return (p[0][0]+(p[1]?p[1][0]:'')).toUpperCase()}
+var IC={home:'<path d="M3 11l9-8 9 8v10H3z"/>',cat:'<path d="M4 4h6v16H4zM14 4h6v16h-6z"/>',loan:'<path d="M5 3h14v18l-7-4-7 4z"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'};
+function nav(){return '<nav>'+[['home','Beranda'],['cat','Katalog'],['loan','Pinjaman'],['me','Profil']].map(function(x){return '<button class="'+(S.tab===x[0]?'on':'')+'" data-tab="'+x[0]+'"><svg viewBox="0 0 24 24">'+IC[x[0]]+'</svg>'+x[1]+'</button>'}).join('')+'</nav>'}
+function item(b){return '<button class="item" data-open="'+b.id+'">'+cover(b)+'<div><h3>'+esc(b.t)+'</h3><p>'+esc(b.a)+' · '+b.y+'</p>'+stok(b)+' <span class="tag" style="background:none;padding-left:4px">Bisa dibaca</span></div></button>'}
+function lim(){return S.u.role==='dosen'?5:3}
+function home(){var act=loans.filter(function(l){return !l.done});
+var h='<div class="hero"><small>'+(S.u.role==='dosen'?'Selamat datang, Bapak/Ibu dosen':'Assalamu’alaikum')+'</small><h1>Halo, '+esc(S.u.nama.split(' ')[0])+'.<br>Mau baca apa hari ini?</h1></div>'+
+'<div class="search"><input id="hq" placeholder="Cari judul atau penulis" aria-label="Cari buku"><button class="btn sm" data-search="1">Cari</button></div>'+
+'<div class="stats"><div><b>'+act.length+'</b>Dipinjam</div><div><b>'+(lim()-act.length)+'</b>Sisa kuota</div><div><b>'+B.length+'</b>Judul buku</div></div>'+
+'<h2>Pinjaman aktif</h2>';
+h+=act.length?act.map(function(l){var b=bk(l.id),d=left(l.due);return '<div class="loan"><div><b>'+esc(b.t)+'</b><p>Kembali sebelum '+fmt(l.due)+'</p></div><span class="tag'+(d<=3?' no':'')+'">'+d+' hari lagi</span></div>'}).join(''):'<div class="pad" style="padding-top:0">Belum ada buku yang dipinjam. Baca pratinjau dulu, lalu pinjam yang cocok.</div>';
+h+='<h2>Pilihan untukmu <button data-tab="cat">Lihat semua</button></h2><div class="row">'+B.slice(0,6).map(function(b){return '<button class="bk" data-open="'+b.id+'">'+cover(b)+'<b>'+esc(b.t)+'</b><span>'+esc(b.a)+'</span></button>'}).join('')+'</div>';
+h+='<h2>Mulai dari yang ringan</h2><div class="list">'+[B[7],B[3]].map(item).join('')+'</div>';return h}
+function cat(){var cs=['Semua','Web','Data','AI','Jaringan','Algoritma','Keamanan','Desain','Rekayasa'];
+var r=B.filter(function(b){return (S.cat==='Semua'||b.tp===S.cat)&&(b.t+b.a).toLowerCase().indexOf(S.q.toLowerCase())>-1});
+return '<div class="hero s"><h1>Katalog informatika</h1></div><div style="padding:18px 20px 12px"><input class="inp" id="cq" value="'+esc(S.q)+'" placeholder="Cari judul atau penulis" aria-label="Cari buku"></div>'+
+'<div class="chips">'+cs.map(function(c){return '<button class="chip'+(S.cat===c?' on':'')+'" data-cat="'+c+'">'+c+'</button>'}).join('')+'</div>'+
+'<h2>'+r.length+' buku</h2><div class="list">'+(r.length?r.map(item).join(''):'<div class="pad">Tidak ada buku yang cocok. Coba kata kunci lain.</div>')+'</div>'}
+function det(){var b=bk(S.sel);
+return '<button class="back" data-tab="'+S.tab+'">← Kembali</button><div class="dethero">'+cover(b)+'<h1>'+esc(b.t)+'</h1><p>'+esc(b.a)+'</p></div>'+
+'<div class="info"><div><b>'+b.y+'</b>Terbit</div><div><b>'+b.p+'</b>Halaman</div><div><b>'+b.s+'</b>Eksemplar</div></div>'+
+'<p class="pad">'+esc(b.sin)+' Koleksi Perpustakaan Pusat UIN SMH Banten. Buku diambil di meja sirkulasi.</p>'+
+'<div class="ft">Baca pratinjau '+b.ch.length+' bab dulu supaya yakin sebelum meminjam.</div>'+
+'<div class="sticky"><button class="btn alt" data-read="1">Baca pratinjau</button><button class="btn" data-pinjam="1"'+(b.s?'':' disabled')+'>'+(b.s?'Pinjam':'Belum tersedia')+'</button></div>'}
+function read(){var b=bk(S.sel),c=b.ch[S.ch];
+return '<button class="back" data-open="'+b.id+'">← '+esc(b.t)+'</button><div class="tabs">'+b.ch.map(function(x,i){return '<button class="'+(S.ch===i?'on':'')+'" data-ch="'+i+'">Bab '+(i+1)+'</button>'}).join('')+'</div>'+
+'<div class="fs"><button data-fs="-1" aria-label="Perkecil huruf">A−</button><button data-fs="1" aria-label="Perbesar huruf">A+</button></div>'+
+'<div class="rd" style="font-size:'+S.fs+'px"><h3>'+esc(c[0])+'</h3>'+c[1].map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+'</div><div class="ft">Ini pratinjau. Isi lengkap ada di buku fisik.</div>'+
+'<div class="sticky"><button class="btn" data-pinjam="1"'+(b.s?'':' disabled')+'>'+(b.s?'Pinjam buku ini':'Belum tersedia')+'</button></div>'}
+function durs(){return S.u.role==='dosen'?[14,30,60]:[7,14,21]}
+function pin(){var b=bk(S.sel);
+return '<button class="back" data-open="'+b.id+'">← Kembali</button><h2>Atur peminjaman</h2><div class="list"><div class="item">'+cover(b)+'<div><h3>'+esc(b.t)+'</h3><p>'+esc(b.a)+'</p></div></div></div>'+
+'<h2>Lama peminjaman</h2><div class="opt">'+durs().map(function(d){return '<button class="'+(S.dur===d?'on':'')+'" data-dur="'+d+'">'+d+' hari<small>sampai '+add(d).toLocaleDateString('id-ID',{day:'numeric',month:'short'})+'</small></button>'}).join('')+'</div>'+
+'<p class="pad">Ambil buku di meja sirkulasi paling lambat besok pukul 16.00. Keterlambatan dikenakan denda Rp1.000 per hari.</p><div class="sticky"><button class="btn" data-confirm="1">Konfirmasi peminjaman</button></div>'}
+function ok(){var b=bk(S.sel);return '<div class="ok"><div class="c">✓</div><h1>Peminjaman berhasil</h1><p>'+esc(b.t)+' siap diambil, '+esc(S.u.nama.split(' ')[0])+'. Kembalikan sebelum '+fmt(add(S.dur))+'.</p><button class="btn" data-tab="loan">Lihat pinjaman saya</button><div style="height:10px"></div><button class="btn alt" data-tab="home">Kembali ke beranda</button></div>'}
+function pj(){var d=loans.filter(function(l){return l.done===(S.ltab==='selesai')});
+return '<div class="hero s"><h1>Pinjaman saya</h1></div><div class="tabs"><button class="'+(S.ltab==='aktif'?'on':'')+'" data-lt="aktif">Sedang dipinjam</button><button class="'+(S.ltab==='selesai'?'on':'')+'" data-lt="selesai">Riwayat</button></div><div class="list">'+
+(d.length?d.map(function(l){var b=bk(l.id);return '<div class="item" style="flex-wrap:wrap">'+cover(b)+'<div style="flex:1"><h3>'+esc(b.t)+'</h3><p>'+(l.done?'Dikembalikan '+fmt(l.due):'Jatuh tempo '+fmt(l.due))+'</p>'+(l.done?'<span class="tag">Selesai</span>':'<span class="tag'+(left(l.due)<=3?' no':'')+'">'+left(l.due)+' hari lagi</span>')+'</div>'+(l.done?'':'<button class="btn alt" data-ext="'+l.id+'" style="margin-top:2px">Perpanjang 7 hari</button>')+'</div>'}).join(''):'<div class="pad">Belum ada data di sini.</div>')+'</div>'}
+function me(){var u=S.u,m=u.role==='dosen';
+return '<div class="hero s"><h1>Profil</h1></div><div class="prof"><div class="av">'+esc(ini(u.nama))+'</div><div><h1 style="font-size:19px;font-weight:800">'+esc(u.nama)+'</h1><p style="color:var(--mut);font-size:13px">'+(m?'Dosen':'Mahasiswa · NIM '+esc(u.nim))+'</p></div></div>'+
+'<div class="menu"><div>Status<span>'+(m?'Dosen':'Mahasiswa')+'</span></div>'+(m?'':'<div>NIM<span>'+esc(u.nim)+'</span></div>')+'<div>Batas pinjam<span>'+lim()+' buku</span></div><div>Lama pinjam<span>'+durs().join(' / ')+' hari</span></div><div>Denda berjalan<span>Rp0</span></div></div><div style="padding:8px 20px"><button class="btn alt" data-out="1">Keluar</button></div>'}
+function login(){var m=S.role==='mhs';
+return '<div class="login"><div class="hero"><div class="logo">UIN</div><h1>Perpustakaan<br>UIN SMH Banten</h1><small>Baca pratinjau, lalu pinjam bukunya.</small></div><div class="lf"><div class="box"><div class="seg"><button class="'+(m?'on':'')+'" data-role="mhs">Mahasiswa</button><button class="'+(m?'':'on')+'" data-role="dosen">Dosen</button></div>'+
+'<label for="nama">Nama lengkap</label><input class="inp" id="nama" value="'+esc(S.f.nama)+'" placeholder="Contoh: Saemah" autocomplete="off">'+
+(m?'<label for="nim">NIM</label><input class="inp" id="nim" value="'+esc(S.f.nim)+'" inputmode="numeric" placeholder="Contoh: 241730053" autocomplete="off">':'')+
+(S.err?'<p class="err" role="alert">'+S.err+'</p>':'')+'<div style="height:20px"></div><button class="btn" data-login="1">Masuk</button></div></div></div>'}
+function render(){var a=document.getElementById('app'),h='';
+if(S.scr==='login')h=login();else if(S.scr==='det')h=det();else if(S.scr==='read')h=read();else if(S.scr==='pin')h=pin();else if(S.scr==='ok')h=ok();
+else h={home:home,cat:cat,loan:pj,me:me}[S.tab]()+nav();
+a.innerHTML=h+(S.toast?'<div class="toast" role="status">'+S.toast+'</div>':'');
+var cq=document.getElementById('cq');if(cq)cq.oninput=function(){S.q=cq.value;var p=cq.selectionStart;render();var n=document.getElementById('cq');n.focus();n.setSelectionRange(p,p)};
+var n1=document.getElementById('nama');if(n1)n1.oninput=function(){S.f.nama=n1.value};
+var n2=document.getElementById('nim');if(n2)n2.oninput=function(){S.f.nim=n2.value}}
+document.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;var d=t.dataset;
+if(d.role){S.role=d.role;S.err='';render()}
+else if(d.login){var n=S.f.nama.trim(),m=S.role==='mhs',nim=S.f.nim.trim();
+if(!n){S.err='Isi nama lengkapmu dulu.';render()}
+else if(m&&!/^\d{6,}$/.test(nim)){S.err='NIM harus berupa angka, minimal 6 digit.';render()}
+else{S.u={role:m?'mhs':'dosen',nama:title(n),nim:nim};S.err='';tab('home')}}
+else if(d.tab)tab(d.tab);
+else if(d.open){S.sel=+d.open;S.ch=0;go('det')}
+else if(d.read){S.ch=0;go('read')}
+else if(d.ch){S.ch=+d.ch;render()}
+else if(d.fs){S.fs=Math.max(13,Math.min(24,S.fs+2*(+d.fs)));render()}
+else if(d.cat){S.cat=d.cat;render()}
+else if(d.search){S.q=document.getElementById('hq').value;S.cat='Semua';tab('cat')}
+else if(d.pinjam){var act=loans.filter(function(l){return !l.done}).length;if(act>=lim()){toast('Kuota pinjam penuh ('+lim()+' buku)')}else{S.dur=durs()[0];go('pin')}}
+else if(d.dur){S.dur=+d.dur;render()}
+else if(d.confirm){var b=bk(S.sel);b.s--;loans.unshift({id:b.id,due:add(S.dur),done:false});go('ok')}
+else if(d.lt){S.ltab=d.lt;render()}
+else if(d.ext){loans.forEach(function(l){if(l.id===+d.ext)l.due=new Date(l.due.getTime()+7*864e5)});toast('Pinjaman diperpanjang 7 hari')}
+else if(d.out){S.u=null;S.f={nama:'',nim:''};go('login')}});
+render();
+</script>
+</body>
+</html>
